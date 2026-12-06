@@ -1,6 +1,6 @@
 [project]
 name = "ai-lab-lora-finetune"
-version = "0.2.7"
+version = "0.2.8"
 description = "작은 언어 모델을 내 노트북에서 LoRA로 파인튜닝하고 전/후를 보고서 한 장으로 확인하는 데모"
 readme = "README.md"
 license = { text = "MIT" }
@@ -38,3 +38,7 @@ explicit = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["real: 실제 모델 내려받기가 필요한 테스트 (LORA_DEMO_REAL=1 일 때만 실행)"]
+
+[tool.uv]
+# security: filelock < 4.3.0 has known advisories (transitive dependency)
+constraint-dependencies = ["filelock>=4.3.0"]
